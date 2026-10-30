@@ -38,6 +38,30 @@ Open <http://127.0.0.1:8791>.
 python -m neurocore.app --autonomy yolo
 ```
 
+
+## Portable Python detection (v0.2.1)
+
+No hardcoded interpreter path. `Kurulum.bat`, `Run*.bat` and `kur_istemci.ps1`
+share one finder: `tools\py_bul.bat`.
+
+```
+NC_PYTHON → .venv → py -3.13…3.10 / py -3 → PATH
+          → %LOCALAPPDATA%\Programs\Python\PythonXY
+          → %ProgramFiles%\PythonXY · C:\PythonXY
+          → HKCU/HKLM Software\Python\PythonCore (ExecutablePath)
+```
+
+Every candidate must be **Python 3.10+**. If none is found the installer prints
+`winget install --id Python.Python.3.12 -e`.
+
+```bat
+Kurulum.bat               :: .venv + requirements
+Kurulum.bat --no-venv     :: system interpreter
+set NC_PYTHON=C:\tools\Python312\python.exe
+Kurulum.bat               :: explicit interpreter
+Kurulum.bat --help        :: show detection order
+```
+
 ## Large projects
 
 Before asking questions about a big repository:
@@ -94,4 +118,27 @@ Büyük bir depoda soru sormadan önce:
 code.index   → indeksi kur/güncelle (artımlı)
 code.map     → diller, en büyük dosyalar
 code.find_symbol("ad") / code.callers("ad")
+```
+
+## Taşınabilir Python tespiti (v0.2.1)
+
+Sabit yorumlayıcı yolu yok. `Kurulum.bat`, `Run*.bat` ve `kur_istemci.ps1`
+aynı bulucuyu kullanır: `tools\py_bul.bat`.
+
+```
+NC_PYTHON → .venv → py -3.13…3.10 / py -3 → PATH
+          → %LOCALAPPDATA%\Programs\Python\PythonXY
+          → %ProgramFiles%\PythonXY · C:\PythonXY
+          → HKCU/HKLM Software\Python\PythonCore (ExecutablePath)
+```
+
+Her aday **Python 3.10+** olmalı. Bulunamazsa kurulum şu komutu yazar:
+`winget install --id Python.Python.3.12 -e`.
+
+```bat
+Kurulum.bat               :: .venv + gereksinimler
+Kurulum.bat --no-venv     :: sistem Python'u
+set NC_PYTHON=C:\tools\Python312\python.exe
+Kurulum.bat               :: belirli yorumlayıcı
+Kurulum.bat --help        :: tespit sırasını göster
 ```
